@@ -4,6 +4,7 @@ import com.example.stocklab.domain.Product;
 import com.example.stocklab.domain.SoldOutException;
 import com.example.stocklab.repository.ProductRepository;
 import com.example.stocklab.repository.PurchaseOrderRepository;
+import com.example.stocklab.stock.ConditionalStockService;
 import com.example.stocklab.stock.NoLockStockService;
 import com.example.stocklab.stock.PessimisticStockService;
 import com.example.stocklab.stock.SyncTxStockService;
@@ -57,6 +58,14 @@ public class StockConcurrencyTest {
     @Test
     void pessimistic() throws Exception {
         run("pessimistic", pessimistic::decrease);
+    }
+
+    @Autowired
+    ConditionalStockService conditional;
+
+    @Test
+    void conditional() throws Exception {
+        run("conditional", conditional::decrease);
     }
 
     void run(String name, Consumer<Long> decrease) throws InterruptedException {
