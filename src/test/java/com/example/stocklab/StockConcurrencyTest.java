@@ -8,6 +8,7 @@ import com.example.stocklab.stock.*;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.redis.core.StringRedisTemplate;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -36,6 +37,9 @@ public class StockConcurrencyTest {
 
     @Autowired
     PessimisticStockService pessimistic;
+
+    @Autowired
+    StringRedisTemplate redisTemplate;
 
     @Test
     void noLock() throws Exception {
@@ -87,11 +91,20 @@ public class StockConcurrencyTest {
         run("spin-lock", spinLock::decrease);
     }
 
+    @Autowired RedisDecrStockService redisDecr;
+
+    @Test
+    void redisDecr() throws Exception {
+        run("redis-decr", redisDecr::decrease);
+    }
+
     void run(String name, Consumer<Long> decrease) throws InterruptedException {
         // 매번 같은 출발선: 주문 비우고 재고 100짜리 상품 새로 만들기
         orderRepository.deleteAllInBatch();
         productRepository.deleteAllInBatch();
         Long productId = productRepository.save(new Product("limited", STOCK)).getId();
+
+        redisTemplate.opsForValue().set(RedisDecrStockService.stockKey(productId), String.valueOf(STOCK));
 
         ExecutorService pool = Executors.newFixedThreadPool(THREADS);
         CountDownLatch start = new CountDownLatch(1);         // 출발 신호
