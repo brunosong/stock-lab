@@ -1,0 +1,10 @@
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: stocklab
+      MYSQL_USER: stocklab
+      MYSQL_PASSWORD: stocklab
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3316:3306"
