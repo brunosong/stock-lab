@@ -73,6 +73,13 @@ public class StockConcurrencyTest {
         run("optimistic", optimistic::decrease);
     }
 
+    @Autowired RedissonStockService redisson;
+
+    @Test
+    void redisson() throws Exception {
+        run("redisson", redisson::decrease);
+    }
+
     void run(String name, Consumer<Long> decrease) throws InterruptedException {
         // 매번 같은 출발선: 주문 비우고 재고 100짜리 상품 새로 만들기
         orderRepository.deleteAllInBatch();
