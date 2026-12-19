@@ -5,6 +5,7 @@ import com.example.stocklab.domain.SoldOutException;
 import com.example.stocklab.repository.ProductRepository;
 import com.example.stocklab.repository.PurchaseOrderRepository;
 import com.example.stocklab.stock.NoLockStockService;
+import com.example.stocklab.stock.PessimisticStockService;
 import com.example.stocklab.stock.SyncTxStockService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,6 +36,9 @@ public class StockConcurrencyTest {
     @Autowired
     SyncTxStockService syncTx;
 
+    @Autowired
+    PessimisticStockService pessimistic;
+
     @Test
     void noLock() throws Exception {
         run("no-lock", noLock::decrease);
@@ -48,6 +52,11 @@ public class StockConcurrencyTest {
     @Test
     void syncTx2() throws Exception {
         run("sync-tx", syncTx::decrease2);
+    }
+
+    @Test
+    void pessimistic() throws Exception {
+        run("pessimistic", pessimistic::decrease);
     }
 
     void run(String name, Consumer<Long> decrease) throws InterruptedException {
