@@ -4,10 +4,7 @@ import com.example.stocklab.domain.Product;
 import com.example.stocklab.domain.SoldOutException;
 import com.example.stocklab.repository.ProductRepository;
 import com.example.stocklab.repository.PurchaseOrderRepository;
-import com.example.stocklab.stock.ConditionalStockService;
-import com.example.stocklab.stock.NoLockStockService;
-import com.example.stocklab.stock.PessimisticStockService;
-import com.example.stocklab.stock.SyncTxStockService;
+import com.example.stocklab.stock.*;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -66,6 +63,14 @@ public class StockConcurrencyTest {
     @Test
     void conditional() throws Exception {
         run("conditional", conditional::decrease);
+    }
+
+    @Autowired
+    OptimisticStockService optimistic;
+
+    @Test
+    void optimistic() throws Exception {
+        run("optimistic", optimistic::decrease);
     }
 
     void run(String name, Consumer<Long> decrease) throws InterruptedException {
