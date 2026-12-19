@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redis DECR - 선착순 재고 차감 연습장</title>
+<link rel="stylesheet" href="/lab.css">
+</head>
+<body>
+<header>
+  <h1>Redis DECR</h1>
+  <p><a href="/">← 연습장 처음으로</a> · Redis 숫자를 DECR 로 먼저 깎아 100명만 통과시키고, 통과한 요청만 DB 에 씁니다. 가장 빠르지만 숫자가 두 군데라 어긋날 수 있습니다.</p>
+</header>
+<main>
+  <section class="panel" id="list"></section>
+  <section>
+    <div id="verdict" class="verdict"></div>
+    <div class="panel">
+      <div class="row"><h2>현재 상태 (1번 상품)</h2>
+        <span><label><input type="checkbox" id="auto" checked> 1초마다 새로고침</label>
+          재고 <input type="number" id="reset-stock" value="100" style="width:70px">
+          <button onclick="LAB.reset()">처음부터</button></span></div>
+      <table id="state"></table>
+    </div>
+    <div class="panel">
+      <h2>직접 눌러 보기</h2>
+      <div id="manual"></div>
+    </div>
+    <div class="panel">
+      <h2>이 화면에서 돌린 결과</h2>
+      <table class="results" id="results"><tr><td style="color:var(--muted)">아직 돌린 것이 없습니다.</td></tr></table>
+    </div>
+    <div class="panel">
+      <h2>타임라인</h2>
+      <pre id="timeline"></pre>
+    </div>
+  </section>
+</main>
+<script src="/lab.js"></script>
+<script>
+LAB.init({
+  "api": "/api/decr",
+  "methods": [
+    {
+      "how": "decr",
+      "label": "DECR 후 DB"
+    }
+  ],
+  "extraButtons": [
+    {
+      "how": "refill",
+      "label": "Redis 를 DB 재고로 다시 채우기"
+    }
+  ],
+  "options": [
+    {
+      "name": "failEvery",
+      "label": "DB 쓰기 N번에 1번 실패 (0=없음)",
+      "value": 0
+    },
+    {
+      "name": "compensate",
+      "label": "실패하면 INCR 로 되돌림",
+      "value": true,
+      "type": "checkbox"
+    },
+    {
+      "name": "crashEvery",
+      "label": "통과 N명에 1명 서버 죽음 (0=없음)",
+      "value": 0
+    }
+  ]
+});
+</script>
+</body>
+</html>

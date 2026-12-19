@@ -15,7 +15,7 @@
     <artifactId>stock-lab</artifactId>
     <version>0.0.1</version>
     <name>stock-lab</name>
-    <description>선착순 재고 차감 연습장</description>
+    <description>선착순 재고 차감에서 몇 개가 팔리는지 방식별로 재현해 보는 연습장</description>
 
     <properties>
         <java.version>21</java.version>
@@ -28,7 +28,7 @@
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-thymeleaf</artifactId>
+            <artifactId>spring-boot-starter-jdbc</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>

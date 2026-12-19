@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DB 락 세 가지 - 선착순 재고 차감 연습장</title>
+<link rel="stylesheet" href="/lab.css">
+</head>
+<body>
+<header>
+  <h1>DB 락 세 가지</h1>
+  <p><a href="/">← 연습장 처음으로</a> · DB 가 줄을 세웁니다. 비관적 락(FOR UPDATE), 조건부 UPDATE(stock > 0), 낙관적 락(버전 검사와 재시도). 서버가 몇 대여도 맞습니다.</p>
+</header>
+<main>
+  <section class="panel" id="list"></section>
+  <section>
+    <div id="verdict" class="verdict"></div>
+    <div class="panel">
+      <div class="row"><h2>현재 상태 (1번 상품)</h2>
+        <span><label><input type="checkbox" id="auto" checked> 1초마다 새로고침</label>
+          재고 <input type="number" id="reset-stock" value="100" style="width:70px">
+          <button onclick="LAB.reset()">처음부터</button></span></div>
+      <table id="state"></table>
+    </div>
+    <div class="panel">
+      <h2>직접 눌러 보기</h2>
+      <div id="manual"></div>
+    </div>
+    <div class="panel">
+      <h2>이 화면에서 돌린 결과</h2>
+      <table class="results" id="results"><tr><td style="color:var(--muted)">아직 돌린 것이 없습니다.</td></tr></table>
+    </div>
+    <div class="panel">
+      <h2>타임라인</h2>
+      <pre id="timeline"></pre>
+    </div>
+  </section>
+</main>
+<script src="/lab.js"></script>
+<script>
+LAB.init({
+  "api": "/api/dblock",
+  "methods": [
+    {
+      "how": "pessimistic",
+      "label": "비관적 락"
+    },
+    {
+      "how": "conditional",
+      "label": "조건부 UPDATE"
+    },
+    {
+      "how": "optimistic",
+      "label": "낙관적 락"
+    }
+  ],
+  "options": [
+    {
+      "name": "maxAttempts",
+      "label": "낙관적 락 최대 시도",
+      "value": 10
+    }
+  ]
+});
+</script>
+</body>
+</html>

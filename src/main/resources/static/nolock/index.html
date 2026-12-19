@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>락 없음 - 선착순 재고 차감 연습장</title>
+<link rel="stylesheet" href="/lab.css">
+</head>
+<body>
+<header>
+  <h1>락 없음</h1>
+  <p><a href="/">← 연습장 처음으로</a> · 재고를 읽고, 앱에서 하나 빼고, 그 숫자를 저장합니다. 두 요청이 같은 숫자를 읽으면 한쪽이 뺀 것이 사라집니다(갱신 손실).</p>
+</header>
+<main>
+  <section class="panel" id="list"></section>
+  <section>
+    <div id="verdict" class="verdict"></div>
+    <div class="panel">
+      <div class="row"><h2>현재 상태 (1번 상품)</h2>
+        <span><label><input type="checkbox" id="auto" checked> 1초마다 새로고침</label>
+          재고 <input type="number" id="reset-stock" value="100" style="width:70px">
+          <button onclick="LAB.reset()">처음부터</button></span></div>
+      <table id="state"></table>
+    </div>
+    <div class="panel">
+      <h2>직접 눌러 보기</h2>
+      <div id="manual"></div>
+    </div>
+    <div class="panel">
+      <h2>이 화면에서 돌린 결과</h2>
+      <table class="results" id="results"><tr><td style="color:var(--muted)">아직 돌린 것이 없습니다.</td></tr></table>
+    </div>
+    <div class="panel">
+      <h2>타임라인</h2>
+      <pre id="timeline"></pre>
+    </div>
+  </section>
+</main>
+<script src="/lab.js"></script>
+<script>
+LAB.init({
+  "api": "/api/nolock",
+  "methods": [
+    {
+      "how": "nolock",
+      "label": "락 없음"
+    }
+  ]
+});
+</script>
+</body>
+</html>

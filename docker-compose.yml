@@ -8,3 +8,7 @@ services:
       MYSQL_ROOT_PASSWORD: root
     ports:
       - "3316:3306"
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6392:6379"

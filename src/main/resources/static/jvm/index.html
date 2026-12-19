@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>synchronized - 선착순 재고 차감 연습장</title>
+<link rel="stylesheet" href="/lab.css">
+</head>
+<body>
+<header>
+  <h1>synchronized</h1>
+  <p><a href="/">← 연습장 처음으로</a> · JVM 안에서 줄을 세웁니다. 한 대에서는 맞고, @Transactional 과 같이 쓰거나 서버가 두 대면 틀립니다. 서버A, 서버B 는 한 JVM 안의 객체 두 개입니다.</p>
+</header>
+<main>
+  <section class="panel" id="list"></section>
+  <section>
+    <div id="verdict" class="verdict"></div>
+    <div class="panel">
+      <div class="row"><h2>현재 상태 (1번 상품)</h2>
+        <span><label><input type="checkbox" id="auto" checked> 1초마다 새로고침</label>
+          재고 <input type="number" id="reset-stock" value="100" style="width:70px">
+          <button onclick="LAB.reset()">처음부터</button></span></div>
+      <table id="state"></table>
+    </div>
+    <div class="panel">
+      <h2>직접 눌러 보기</h2>
+      <div id="manual"></div>
+    </div>
+    <div class="panel">
+      <h2>이 화면에서 돌린 결과</h2>
+      <table class="results" id="results"><tr><td style="color:var(--muted)">아직 돌린 것이 없습니다.</td></tr></table>
+    </div>
+    <div class="panel">
+      <h2>타임라인</h2>
+      <pre id="timeline"></pre>
+    </div>
+  </section>
+</main>
+<script src="/lab.js"></script>
+<script>
+LAB.init({
+  "api": "/api/jvm",
+  "methods": [
+    {
+      "how": "sync",
+      "label": "synchronized (서버A)"
+    },
+    {
+      "how": "server-b",
+      "label": "synchronized (서버B)"
+    },
+    {
+      "how": "sync-tx",
+      "label": "synchronized + @Transactional"
+    },
+    {
+      "how": "servers",
+      "label": "서버 두 대 번갈아"
+    }
+  ]
+});
+</script>
+</body>
+</html>
