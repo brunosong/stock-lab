@@ -80,6 +80,13 @@ public class StockConcurrencyTest {
         run("redisson", redisson::decrease);
     }
 
+    @Autowired RedisSpinLockStockService spinLock;
+
+    @Test
+    void spinLock() throws Exception {
+        run("spin-lock", spinLock::decrease);
+    }
+
     void run(String name, Consumer<Long> decrease) throws InterruptedException {
         // 매번 같은 출발선: 주문 비우고 재고 100짜리 상품 새로 만들기
         orderRepository.deleteAllInBatch();
